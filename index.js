@@ -82,6 +82,12 @@ function renderMovies(movies) {
     .join("");
 }
 
+const FALLBACK_POSTER =
+  "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450"><rect width="300" height="450" fill="#0b1120"/><text x="50%" y="50%" fill="#94a3b8" font-family="sans-serif" font-size="20" text-anchor="middle" dy=".3em">No Poster</text></svg>'
+  );
+
 async function fetchMovies(query) {
   const trimmed = query.trim();
   if (!trimmed) return;
@@ -91,9 +97,7 @@ async function fetchMovies(query) {
   showStatus("");
   showLoading(true);
 
-  const url = `https://itunes.apple.com/search?term=${encodeURIComponent(
-    trimmed
-  )}&media=movie&limit=24`;
+  const url = `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(trimmed)}`;
 
   try {
     const res = await fetch(url);
@@ -102,20 +106,18 @@ async function fetchMovies(query) {
     }
 
     const data = await res.json();
-    currentMovies = (data.results || []).map((item) => ({
-      title: item.trackName || "Untitled",
-      year: item.releaseDate ? new Date(item.releaseDate).getFullYear() : 0,
-      genre: item.primaryGenreName || "Movie",
-      poster: item.artworkUrl100
-        ? item.artworkUrl100.replace("100x100bb", "600x600bb")
-        : "",
+    currentMovies = (Array.isArray(data) ? data : []).map(({ show }) => ({
+      title: show.name || "Untitled",
+      year: show.premiered ? Number(show.premiered.slice(0, 4)) : 0,
+      genre: show.genres && show.genres.length > 0 ? show.genres[0] : show.type || "Show",
+      poster: show.image?.medium || show.image?.original || FALLBACK_POSTER,
     }));
 
     renderMovies(currentMovies);
   } catch (error) {
-    console.error("Failed to fetch movies:", error);
+    console.error("Failed to fetch titles:", error);
     currentMovies = [];
-    showStatus("Something went wrong loading movies. Please try again.");
+    showStatus("Something went wrong loading results. Please try again.");
   } finally {
     showLoading(false);
   }
