@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineSearch — Movie Search App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container nav__inner">
+        <a href="#" class="brand">
+          <span class="brand__icon" aria-hidden="true">🎬</span>
+          <span class="brand__text">CineSearch</span>
+        </a>
+        <div class="nav__links">
+          <a href="#results" class="nav__link">Browse</a>
+          <a href="#footer" class="nav__link">About</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="container hero__content">
+        <h1 class="hero__title">Discover Movies Instantly</h1>
+        <p class="hero__subtitle">
+          Search thousands of movies, view details, and sort results in real time.
+        </p>
+
+        <form id="search-form" class="search-bar" role="search">
+          <input
+            type="text"
+            id="search-input"
+            class="search-bar__input"
+            placeholder="Search by movie title (e.g., Batman, Inception, Matrix)..."
+            aria-label="Search movies by title"
+            required
+          />
+          <button type="submit" class="search-bar__btn">Search</button>
+        </form>
+      </div>
+    </header>
+
+    <main id="results" class="main container">
+      <section class="controls" aria-label="Search results and sorting">
+        <h2 id="results-heading" class="controls__heading">Search Results</h2>
+        <div class="controls__filter">
+          <label for="sort-select" class="controls__label">Sort by:</label>
+          <select id="sort-select" class="controls__select">
+            <option value="DEFAULT">Default</option>
+            <option value="A_TO_Z">Alphabetical (A to Z)</option>
+            <option value="Z_TO_A">Alphabetical (Z to A)</option>
+            <option value="NEWEST">Newest to Oldest</option>
+            <option value="OLDEST">Oldest to Newest</option>
+          </select>
+        </div>
+      </section>
+
+      <div id="loading-spinner" class="spinner hidden" role="status" aria-live="polite">
+        <div class="spinner__ring"></div>
+        <p class="spinner__text">Loading movies...</p>
+      </div>
+
+      <p id="status-message" class="status-message hidden" role="status"></p>
+
+      <section id="movies-grid" class="movies-grid" aria-live="polite"></section>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="container footer__inner">
+        <p class="footer__text">
+          CineSearch &mdash; Built with semantic HTML, responsive CSS, and async JavaScript.
+        </p>
+        <p class="footer__credit">Movie data powered by the iTunes Search API.</p>
+      </div>
+    </footer>
+
+    <script src="index.js"></script>
+  </body>
+</html>
